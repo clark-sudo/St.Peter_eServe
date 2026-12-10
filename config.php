@@ -1,5 +1,12 @@
 <?php
 
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_WARNING);
+ini_set('display_errors', '0');
+
+if (session_status() === PHP_SESSION_NONE) {
+    ob_start();
+}
+
 $dbUrl = getenv("DATABASE_URL") ?: ($_ENV["DATABASE_URL"] ?? ($_SERVER["DATABASE_URL"] ?? null));
 
 if ($dbUrl) {
