@@ -11,8 +11,8 @@ try {
 
     // Aiven MySQL requires TLS. Put ca.pem (Aiven Console -> Overview -> CA Certificate)
     // in the same folder as this file.
-    if (getenv("DATABASE_URL") && is_file(_DIR_ . '/ca.pem')) {
-        $options[PDO::MYSQL_ATTR_SSL_CA]                 = _DIR_ . '/ca.pem';
+    if (getenv("DATABASE_URL") && is_file(__DIR__ . '/ca.pem')) {
+        $options[PDO::MYSQL_ATTR_SSL_CA]                 = __DIR__ . '/ca.pem';
         $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
     }
 
