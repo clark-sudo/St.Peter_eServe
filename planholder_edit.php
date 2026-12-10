@@ -136,13 +136,13 @@ $(function () {
 
   $prov.on('change', function () {
     $.getJSON('get_cities.php', { province_id: $(this).val() }, function (list) {
-      var o = ''; list.forEach(function (c) { o += '<option value="' + c.id + '">' + esc(c.name) + '</option>'; });
+      var o = ''; list.forEach(function (c) { o += '<option value="' + c.id + '">' + esc(c.city) + '</option>'; });
       $city.html(o).trigger('change');
     });
   });
   $city.on('change', function () {
     $.getJSON('get_barangays.php', { city_id: $(this).val() }, function (list) {
-      var o = ''; list.forEach(function (b) { o += '<option value="' + b.id + '">' + esc(b.name) + '</option>'; });
+      var o = ''; list.forEach(function (b) { o += '<option value="' + b.id + '">' + esc(b.barangay) + '</option>'; });
       $brgy.html(o);
     });
   });
