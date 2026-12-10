@@ -246,7 +246,7 @@ $(function () {
 
   function provinceOptionsHtml() {
     var o = '<option value="" selected disabled>Select province…</option>';
-    PROVINCES.forEach(function (p) { o += '<option value="' + p.id + '">' + esc(p.name) + '</option>'; });
+    PROVINCES.forEach(function (p) { o += '<option value="' + p.id + '">' + esc(p.province) + '</option>'; });
     return o;
   }
 

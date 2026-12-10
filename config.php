@@ -7,6 +7,10 @@ if (session_status() === PHP_SESSION_NONE) {
     ob_start();
 }
 
+if (!defined('MAX_BENEFICIARIES')) {
+    define('MAX_BENEFICIARIES', 3); // allowed number of beneficiaries
+}
+
 $dbUrl = getenv("DATABASE_URL") ?: ($_ENV["DATABASE_URL"] ?? ($_SERVER["DATABASE_URL"] ?? null));
 
 if ($dbUrl) {
