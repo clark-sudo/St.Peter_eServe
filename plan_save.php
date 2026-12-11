@@ -78,6 +78,6 @@ try {
     $ins->execute([$slug, $name, $material, $p5, $p7, $desc, $order, $active]);
     json_response('success', 'The plan was added.');
 
-} catch (Exception $e) {
+} catch (Throwable $e) {
     json_response('error', $e->getMessage());
 }
