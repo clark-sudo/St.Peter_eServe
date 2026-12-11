@@ -11,18 +11,6 @@ if (!defined('MAX_BENEFICIARIES')) {
     define('MAX_BENEFICIARIES', 3); // allowed number of beneficiaries
 }
 
-if (!defined('MAX_ID_FILE_SIZE')) {
-    define('MAX_ID_FILE_SIZE', 5 * 1024 * 1024);
-}
-
-if (!defined('ALLOWED_ID_TYPES'))  {
-    define('ALLOWED_ID_TYPES', ['image/jpeg','image/png','image/webp']);
-}
-
-if (!defined('UPLOAD_DIR'))        {
-    define('UPLOAD_DIR', _DIR_ . '/uploads/ids/');
-}
-
 $dbUrl = getenv("DATABASE_URL") ?: ($_ENV["DATABASE_URL"] ?? ($_SERVER["DATABASE_URL"] ?? null));
 
 if ($dbUrl) {

@@ -78,7 +78,6 @@ try {
     $ins->execute([$slug, $name, $material, $p5, $p7, $desc, $order, $active]);
     json_response('success', 'The plan was added.');
 
-} catch (Throwable $e) {
-    http_response_code(200);
-    json_response('error', get_class($e) . ': ' . $e->getMessage() . ' [' . basename($e->getFile()) . ':' . $e->getLine() . ']');
+} catch (Exception $e) {
+    json_response('error', $e->getMessage());
 }
