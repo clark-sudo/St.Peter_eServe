@@ -79,5 +79,6 @@ try {
     json_response('success', 'The plan was added.');
 
 } catch (Throwable $e) {
-    json_response('error', $e->getMessage());
+    http_response_code(200);
+    json_response('error', get_class($e) . ': ' . $e->getMessage() . ' [' . basename($e->getFile()) . ':' . $e->getLine() . ']');
 }
