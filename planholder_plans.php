@@ -46,16 +46,15 @@ include __DIR__ . '/includes/header.php';
       <div class="auth-card p-0">
         <div class="table-responsive">
           <table class="table align-middle mb-0">
-            <thead><tr><th>Plan</th><th>Term</th><th>Qty</th><th>Monthly payment</th><th>Status</th><th>Date</th></tr></thead>
+            <thead><tr><th>Plan</th><th>Term</th><th>Qty</th><th>Monthly payment</th><th>Status</th></tr></thead>
             <tbody>
               <?php foreach ($plans as $a): ?>
                 <tr>
-                  <td><strong><?= h($a['plan_name']) ?></strong><br><span class="small"><?= h($a['material']) ?></span></td>
+                  <td><strong><?= h($a['plan_name'] ?? 'Plan removed') ?></strong><br><span class="small"><?= h($a['material'] ?? '') ?></span></td>
                   <td><?= (int)$a['term_years'] ?> years</td>
                   <td><?= (int)$a['quantity'] ?></td>
                   <td><?= peso($a['monthly_amount'] * $a['quantity']) ?></td>
                   <td><span class="status-pill <?= h(strtolower($a['status'])) ?>"><?= h($a['status']) ?></span></td>
-                  <!-- <td><?= h(date('M j, Y', strtotime($a['created_at']))) ?></td> -->
                 </tr>
               <?php endforeach; ?>
             </tbody>
