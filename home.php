@@ -3,7 +3,12 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 
 // Plans shown here come from the database, so a price changed on the Services page shows up here too.
-$plans = $pdo->query('SELECT * FROM plans WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
+try {
+  $plans = $pdo->query('SELECT * FROM plans WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
+} catch (Throwable $e) {
+  error_log('Home plans query failed: ' . $e->getMessage());
+  $plans = [];
+}
 
 // Contract prices and "at-need" prices from the St. Peter Life Plan presentation.
 // (Not stored in the database. If St. Peter changes them, edit the numbers here.)
