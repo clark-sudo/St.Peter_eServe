@@ -17,7 +17,7 @@ if (!$p) {
 $fullName = trim($p['first_name'] . ' ' . $p['middle_name'] . ' ' . $p['last_name']);
 
 // Plans come from the view
-$stmt = $pdo->prepare('SELECT * FROM view_plans WHERE planholder_id = ? ORDER BY created_at DESC, id DESC');
+$stmt = $pdo->prepare('SELECT * FROM view_carts WHERE planholder_id = ? ORDER BY created_at DESC, id DESC');
 $stmt->execute([$id]);
 $plans = $stmt->fetchAll();
 
@@ -50,12 +50,12 @@ include __DIR__ . '/includes/header.php';
             <tbody>
               <?php foreach ($plans as $a): ?>
                 <tr>
-                  <!-- <td><strong><?= h($a['plan_name']) ?></strong><br><span class="small"><?= h($a['material']) ?></span></td> -->
+                  <td><strong><?= h($a['plan_name']) ?></strong><br><span class="small"><?= h($a['material']) ?></span></td>
                   <td><?= (int)$a['term_years'] ?> years</td>
                   <td><?= (int)$a['quantity'] ?></td>
                   <td><?= peso($a['monthly_amount'] * $a['quantity']) ?></td>
                   <td><span class="status-pill <?= h(strtolower($a['status'])) ?>"><?= h($a['status']) ?></span></td>
-                  <td><?= h(date('M j, Y', strtotime($a['created_at']))) ?></td>
+                  <!-- <td><?= h(date('M j, Y', strtotime($a['created_at']))) ?></td> -->
                 </tr>
               <?php endforeach; ?>
             </tbody>
