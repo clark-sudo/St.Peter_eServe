@@ -33,7 +33,7 @@ try {
         }
 
         $chk = $pdo->prepare('CALL update_role(?, ?)');
-        $chk->execute([$role, $id]);
+        $chk->execute([$id, $role]);
         $result = $chk->fetch(PDO::FETCH_ASSOC);
         $chk->closeCursor();
         $ok = (int)($result['status'] ?? 0) === 1;
