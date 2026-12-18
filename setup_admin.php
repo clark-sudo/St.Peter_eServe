@@ -1,9 +1,4 @@
 <?php
-/**
- * ONE-TIME SETUP: creates the starter Admin account.
- * It only works while there are NO staff accounts. Once the first Admin exists
- * it refuses to run. After using it, delete this file from the server.
- */
 session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';

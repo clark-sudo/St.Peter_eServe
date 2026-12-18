@@ -56,7 +56,6 @@ try {
         json_response('success', 'The plan was updated.');
     }
 
-    // New plan: make a unique slug from the name.
     $base = slugify($name);
     $slug = $base;
     $n = 2;

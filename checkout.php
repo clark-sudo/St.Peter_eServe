@@ -40,7 +40,6 @@ try {
             json_response('error', 'One of the plans in your cart is no longer available.');
         }
 
-        // The price always comes from the database, never from the browser.
         $price = $term === 5 ? $plan['monthly_5yr'] : $plan['monthly_7yr'];
         if ($price === null) {
             json_response('error', $plan['name'] . ' is not offered with a ' . $term . '-year term.');

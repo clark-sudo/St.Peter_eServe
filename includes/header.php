@@ -1,11 +1,4 @@
 <?php
-/**
- * Shared page header (navigation, and the cart panel for planholders/visitors).
- * Set these BEFORE including this file:
- *   $pageTitle  - text for the browser tab           (default "Clarkson")
- *   $activeNav  - home | services | about | contact | planholders | staff
- *   $bodyClass  - CSS class on <body>                (default "senior-friendly")
- */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -83,7 +76,6 @@ if ($isStaff) {
 </nav>
 
 <?php if (!$isStaff): ?>
-<!-- ============ CART PANEL (driven by includes/cart_script.php) ============ -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartTitle">
   <div class="offcanvas-header border-bottom">
     <h5 class="offcanvas-title lead-serif" id="cartTitle">Your cart</h5>

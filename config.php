@@ -7,7 +7,6 @@ if (session_status() === PHP_SESSION_NONE) {
     ob_start();
 }
 
-// Application constants used by helpers and forms
 if (!defined('MAX_BENEFICIARIES')) {
     define('MAX_BENEFICIARIES', 3);
 }
@@ -21,7 +20,6 @@ if (!defined('UPLOAD_DIR')) {
     define('UPLOAD_DIR', __DIR__ . '/uploads/ids/');
 }
 
-// Database connection constants
 if (!defined('DB_HOST')) {
     $dbUrl = $_ENV['DATABASE_URL'] ?? $_SERVER['DATABASE_URL'] ?? getenv('DATABASE_URL') ?: null;
 
@@ -32,7 +30,6 @@ if (!defined('DB_HOST')) {
         define('DB_USER', rawurldecode($pu['user'] ?? 'avnadmin'));
         define('DB_PASS', rawurldecode($pu['pass'] ?? ''));
     } else {
-        // Local XAMPP fallback
         define('DB_HOST', '127.0.0.1');
         define('DB_PORT', 3306);
         define('DB_NAME', 'db_stpeter');

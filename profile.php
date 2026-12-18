@@ -20,7 +20,6 @@ $stmt->execute([$_SESSION['planholder_id']]);
 $p = $stmt->fetch();
 
 if (!$p) {
-    // Session points at a row that no longer exists.
     session_destroy();
     header('Location: login.php');
     exit;
@@ -70,7 +69,6 @@ include __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="row g-5">
 
-      <!-- Read-only summary -->
       <div class="col-lg-5">
         <div class="label-card mb-4">
           <div class="card-name"><?= h(trim($p['first_name'] . ' ' . $p['middle_name'] . ' ' . $p['last_name'])) ?></div>
@@ -105,7 +103,6 @@ include __DIR__ . '/includes/header.php';
         </div>
       </div>
 
-      <!-- Editable: ID photos -->
       <div class="col-lg-7">
         <div class="auth-card">
           <div class="form-msg" id="photoMsg" role="status" aria-live="polite"></div>
@@ -130,7 +127,6 @@ include __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <!-- Beneficiaries -->
     <div class="mt-5">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
         <div>
@@ -180,7 +176,6 @@ include __DIR__ . '/includes/header.php';
       <?php endif; ?>
     </div>
 
-    <!-- Plan applications -->
     <div class="mt-5">
       <h2 class="h3 mb-3">Your plan applications</h2>
       <?php if (!$applications): ?>
@@ -215,7 +210,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Add / Edit beneficiary ============ -->
 <div class="modal fade" id="benModal" tabindex="-1" aria-labelledby="benModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <div class="modal-content">
@@ -277,7 +271,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<!-- ============ Delete beneficiary ============ -->
 <div class="modal fade" id="benDeleteModal" tabindex="-1" aria-labelledby="benDeleteTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -308,7 +301,6 @@ $(function () {
   var delModal = new bootstrap.Modal(document.getElementById('benDeleteModal'));
   var deleteId = null;
 
-  /* ---------- ID photos ---------- */
   $('#photoForm').on('submit', function (e) {
     e.preventDefault();
     var $msg = $('#photoMsg');
@@ -322,7 +314,6 @@ $(function () {
       });
   });
 
-  /* ---------- Address dropdowns inside the beneficiary pop-up ---------- */
   var $prov = $('#bProv'), $city = $('#bCity'), $brgy = $('#bBrgy');
 
   function loadCities(provinceId, selectedCity, done) {
@@ -350,7 +341,6 @@ $(function () {
   $prov.on('change', function () { loadCities($(this).val(), null); });
   $city.on('change', function () { loadBarangays($(this).val(), null); });
 
-  // "Same address as me": hide the address boxes and stop requiring them.
   function toggleSame() {
     var same = $('#bSame').is(':checked');
     $('#bAddress').toggle(!same).find('[data-req]').prop('required', !same);
@@ -366,7 +356,6 @@ $(function () {
     toggleSame();
   }
 
-  /* ---------- Add ---------- */
   $('#addBenBtn').on('click', function () {
     resetForm();
     $('#benModalTitle').text('Add beneficiary');
@@ -378,7 +367,6 @@ $(function () {
     benModal.show();
   });
 
-  /* ---------- Edit ---------- */
   $(document).on('click', '.edit-ben-btn', function () {
     var b = $(this).data('ben');
     resetForm();
@@ -406,7 +394,6 @@ $(function () {
       .always(function () { $btn.prop('disabled', false).text('Save beneficiary'); });
   });
 
-  /* ---------- Delete ---------- */
   $(document).on('click', '.delete-ben-btn', function () {
     deleteId = $(this).data('id');
     $('#delBenName').text($(this).data('name'));

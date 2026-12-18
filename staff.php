@@ -96,7 +96,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<!-- New password -->
 <div class="modal fade" id="pwModal" tabindex="-1" aria-labelledby="pwTitle" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">

@@ -2,7 +2,6 @@
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 
-// Plans shown here come from the database, so a price changed on the Services page shows up here too.
 try {
   $plans = $pdo->query('SELECT * FROM plans WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 } catch (Throwable $e) {
@@ -10,8 +9,6 @@ try {
   $plans = [];
 }
 
-// Contract prices and "at-need" prices from the St. Peter Life Plan presentation.
-// (Not stored in the database. If St. Peter changes them, edit the numbers here.)
 $compare = [
     ['name' => 'St. Anne',       'p5' => 157500, 'p7' => null,  'atneed' => 240000],
     ['name' => 'St. Bernadette', 'p5' => 125000, 'p7' => null,  'atneed' => 190000],
@@ -20,7 +17,6 @@ $compare = [
     ['name' => 'St. George',     'p5' => 53000,  'p7' => 57000, 'atneed' => 110000],
 ];
 
-// Sales-agent commission per payment received (from the Commission Matrix slide).
 $matrix = [
     ['St. Anne',              '945.00', '2,835',  '5,670',    '11,340'],
     ['St. Bernadette',        '750.60', '2,250',  '4,500',    '9,000'],
@@ -78,7 +74,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </nav>
 
-<!-- ============ About ============ -->
 <section class="section" id="about">
   <div class="container">
     <div class="row g-5">
@@ -98,7 +93,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Why a life plan ============ -->
 <section class="section section-alt" id="why">
   <div class="container">
     <div class="eyebrow-gold mb-1">Why purchase a life plan?</div>
@@ -120,7 +114,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Our plans ============ -->
 <section class="section" id="plans">
   <div class="container">
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
@@ -161,7 +154,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Compare ============ -->
 <section class="section section-alt" id="compare">
   <div class="container">
     <div class="eyebrow-gold mb-1">Pre-need versus at-need</div>
@@ -233,7 +225,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ What's included ============ -->
 <section class="section" id="included">
   <div class="container">
     <div class="eyebrow-gold mb-1">Traditional plans</div>
@@ -282,7 +273,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ How to use ============ -->
 <section class="section section-alt" id="how-to-use">
   <div class="container">
     <div class="eyebrow-gold mb-1">Service protocol</div>
@@ -299,7 +289,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Pay online ============ -->
 <section class="section" id="pay-online">
   <div class="container">
     <div class="eyebrow-gold mb-1">St. Peter eStore</div>
@@ -335,7 +324,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Testimonial ============ -->
 <section class="section section-alt">
   <div class="container">
     <h2 class="eyebrow-gold mb-4">"When we lost my father, St. Peter Service treated us like family, not a transaction. Clarkson let us choose his casket quietly, from home, before we'd even caught our breath."</h2>
@@ -344,7 +332,6 @@ include __DIR__ . '/includes/header.php';
 </section>
 
 
-<!-- ============ Contact ============ -->
 <section class="section section-alt" id="contact">
   <div class="container">
     <div class="eyebrow-gold mb-1">Get in touch</div>

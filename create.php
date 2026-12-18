@@ -6,7 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response('error', 'Invalid request method.');
 }
 
-// ---- Planholder: required fields ----
 $required = [
     'last_name', 'first_name', 'house_street', 'province_id', 'city_id', 'barangay_id',
     'zip_code', 'birthday', 'birthplace', 'sex', 'civil_status',
@@ -53,13 +52,11 @@ if (!in_array($civil_status, ['Single', 'Married', 'Widowed', 'Separated', 'Divo
     json_response('error', 'Please select a valid civil status.');
 }
 
-// Birthday must be a real date that is not in the future (age is worked out from it when needed).
 $bd = DateTime::createFromFormat('Y-m-d', $birthday);
 if (!$bd || $bd->format('Y-m-d') !== $birthday || $bd > new DateTime('today')) {
     json_response('error', 'Please enter a valid birthday.');
 }
 
-// ---- Beneficiaries ----
 $validRelationships = ['Spouse', 'Child', 'Parent', 'Sibling', 'Other'];
 $rawBeneficiaries = isset($_POST['beneficiaries']) && is_array($_POST['beneficiaries']) ? $_POST['beneficiaries'] : [];
 $beneficiaries = [];
@@ -76,7 +73,6 @@ foreach ($rawBeneficiaries as $b) {
     $bc  = trim($b['contact_number'] ?? '');
     $same = ($b['same_address'] ?? '') === '1';
 
-    // A completely blank row is ignored.
     if ($bl === '' && $bf === '' && $br === '' && $ba === '') {
         continue;
     }
@@ -123,7 +119,6 @@ if (count($beneficiaries) > MAX_BENEFICIARIES) {
 }
 
 try {
-    // Existing account?
     $check = $pdo->prepare('SELECT id FROM planholders WHERE email = ?');
     $check->execute([$email]);
     if ($check->fetch()) {
@@ -135,7 +130,6 @@ try {
         json_response('error', 'That email is already registered. Try logging in instead.');
     }
 
-    // Every address (planholder + each beneficiary) must be a real province > city > barangay chain.
     $addrCheck = $pdo->prepare('
         SELECT b.id FROM barangays b
         JOIN cities c ON b.city_id = c.id
@@ -152,7 +146,6 @@ try {
         }
     }
 
-    // ID photos are optional at registration (they can be added later from the profile).
     $sss_photo = save_id_photo($_FILES['sss_photo'] ?? [], 'sss');
     $tin_photo = save_id_photo($_FILES['tin_photo'] ?? [], 'tin');
 

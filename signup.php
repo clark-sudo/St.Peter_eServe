@@ -186,11 +186,6 @@ $(function () {
 
   function esc(s) { return $('<div>').text(s).html(); }
 
-  /* ------------------------------------------------------------------
-     Address dropdowns (province -> city -> barangay).
-     Works for the planholder's address and for every beneficiary,
-     because each set lives inside an element with class "address-group".
-     ------------------------------------------------------------------ */
   function loadCities($group, provinceId) {
     var $city = $group.find('.js-city'), $brgy = $group.find('.js-barangay');
     $brgy.prop('disabled', true).html('<option value="">Select city first</option>');
@@ -224,9 +219,6 @@ $(function () {
   }
   autoPickProvince($('#holderAddress'));
 
-  /* ------------------------------------------------------------------
-     Planholder age (worked out from the birthday)
-     ------------------------------------------------------------------ */
   var today = new Date();
   $('#suBirthday').attr('max', today.toISOString().slice(0, 10));
   $('#suBirthday').on('input change', function () {
@@ -238,10 +230,6 @@ $(function () {
     $('#suAge').val(age >= 0 ? age + ' years old' : '');
   });
 
-  /* ------------------------------------------------------------------
-     Beneficiaries (add / remove). Fields are named
-     beneficiaries[0][last_name], beneficiaries[1][last_name] ...
-     ------------------------------------------------------------------ */
   var nextIndex = 0;
 
   function provinceOptionsHtml() {
@@ -301,7 +289,6 @@ $(function () {
     var $rows = $('.beneficiary-row');
     $rows.each(function (k) { $(this).find('.ben-title').text('Beneficiary ' + (k + 1)); });
     $rows.find('.remove-beneficiary-btn').toggle($rows.length > 1);
-    // At most MAX_BEN beneficiaries.
     $('#addBeneficiaryBtn').prop('disabled', $rows.length >= MAX_BEN)
       .text($rows.length >= MAX_BEN ? 'You have added the maximum (' + MAX_BEN + ')' : '+ Add another beneficiary');
   }
@@ -321,7 +308,6 @@ $(function () {
     refreshRows();
   });
 
-  // "Same address as the planholder": hide the address boxes and stop requiring them.
   $(document).on('change', '.js-same', function () {
     var same = this.checked, $fields = $(this).closest('.beneficiary-row').find('.address-fields');
     $fields.toggle(!same);
@@ -330,9 +316,6 @@ $(function () {
 
   addRow(); // start with one beneficiary
 
-  /* ------------------------------------------------------------------
-     Password check + submit
-     ------------------------------------------------------------------ */
   $('#suConfirmPassword, #suPassword').on('input', function () {
     var pass = $('#suPassword').val(), confirm = $('#suConfirmPassword').val();
     if (confirm === '') { $('#match-ok, #match-no').hide(); }

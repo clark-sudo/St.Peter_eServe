@@ -1,8 +1,4 @@
 <?php
-/**
- * Profile page as staff (Admin / SA2) see it. Loaded by profile.php when a
- * staff member is logged in.
- */
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_staff_page();

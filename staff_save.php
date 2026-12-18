@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 
-require_admin_json();          // only an Admin can manage staff accounts
+require_admin_json(); 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response('error', 'Invalid request method.');
 }

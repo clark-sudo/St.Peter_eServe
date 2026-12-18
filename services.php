@@ -6,7 +6,6 @@ require_once __DIR__ . '/helpers.php';
 
 $plans = $pdo->query('SELECT * FROM plans WHERE is_active = 1 ORDER BY sort_order, id')->fetchAll();
 
-// Services that are handled by an inquiry rather than an online purchase.
 $services = [
     ['name' => 'Funeral & memorial planning',
      'desc' => 'From the first phone call to the final blessing, our counselors help you plan a service that honors your loved one\'s faith and life.',

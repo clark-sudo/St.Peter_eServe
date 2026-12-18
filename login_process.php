@@ -14,7 +14,6 @@ if (!$email || !$password) {
     json_response('error', 'Please enter your email and password.');
 }
 
-// 1) Planholder?
 $stmt = $pdo->prepare('SELECT id, first_name, last_name, password FROM planholders WHERE email = ?');
 $stmt->execute([$email]);
 $user = $stmt->fetch();
@@ -27,7 +26,6 @@ if ($user && password_verify($password, $user['password'])) {
     json_response('success', 'Welcome back!');
 }
 
-// 2) Staff (Admin or SA2)?
 $stmt = $pdo->prepare(
     'SELECT s.id, s.role_id, r.role AS role_name, s.full_name, s.password_hash, s.is_active
      FROM staffs s

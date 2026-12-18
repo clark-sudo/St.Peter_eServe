@@ -73,7 +73,7 @@ try {
 
     json_response('error', 'Unknown action.');
 
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     error_log('Role management database error: ' . $e->getMessage());
     json_response('error', 'Something went wrong. Please try again.');
 }

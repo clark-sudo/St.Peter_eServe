@@ -1,8 +1,4 @@
 <?php
-/**
- * Shared page footer + scripts.
- * Optional: set $extraScripts (a string of <script>...</script>) before including.
- */
 $isStaff = $isStaff ?? !empty($_SESSION['staff_id']);
 ?>
 <footer class="site-footer">
@@ -23,8 +19,7 @@ $isStaff = $isStaff ?? !empty($_SESSION['staff_id']);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-/* If a library could not be downloaded (for example, no internet connection), say so
-   instead of leaving buttons that silently do nothing. */
+
 if (!window.jQuery || !window.bootstrap) {
   var warn = document.createElement('div');
   warn.className = 'lib-warning';

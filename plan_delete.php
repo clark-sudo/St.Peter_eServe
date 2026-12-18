@@ -25,7 +25,6 @@ try {
     $cnt->execute([$id]);
 
     if ((int)$cnt->fetchColumn() > 0) {
-        // Planholders already applied: keep the record, just hide the plan.
         $pdo->prepare('UPDATE plans SET is_active = 0 WHERE id = ?')->execute([$id]);
         json_response('success', $plan['name'] . ' has applications from planholders, so it was hidden instead of erased.');
     }

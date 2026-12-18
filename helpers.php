@@ -1,11 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-/**
- * Validate and move an uploaded ID photo into UPLOAD_DIR.
- * Returns the saved filename on success, or null if no file was sent.
- * Throws an Exception (with a user-facing message) on validation failure.
- */
 function save_id_photo(array $file, string $prefix): ?string
 {
     if (!isset($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
@@ -52,7 +47,6 @@ function json_response(string $status, string $message, array $extra = []): void
     exit;
 }
 
-/** Safe output for HTML. */
 if (!function_exists('h')) {
     function h($v): string
     {
@@ -60,7 +54,6 @@ if (!function_exists('h')) {
     }
 }
 
-/** Format a peso amount: 3000 -> ₱3,000 and 1870.5 -> ₱1,870.50 */
 function peso($n): string
 {
     $s = number_format((float)$n, 2);
@@ -68,7 +61,6 @@ function peso($n): string
     return '₱' . $s;
 }
 
-/** Age in whole years from a Y-m-d birthday. */
 function calc_age(string $birthday): int
 {
     $b = DateTime::createFromFormat('Y-m-d', $birthday);
@@ -78,7 +70,6 @@ function calc_age(string $birthday): int
     return (int)$b->diff(new DateTime('today'))->y;
 }
 
-/** Relative path of a plan's picture (images/plans/<slug>.png|jpg|jpeg|webp), or null if none uploaded yet. */
 function plan_image(string $slug): ?string
 {
     foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
@@ -91,12 +82,6 @@ function plan_image(string $slug): ?string
 }
 
 
-/* ==========================================================================
-   Staff (Admin / SA2) access. Admin and SA2 have the same access, except that
-   only an Admin can manage staff accounts. Every staff page and every staff
-   action calls one of these on the SERVER, so hiding a link is never the only
-   protection.
-   ========================================================================== */
 function staff_logged_in(): bool
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -137,14 +122,12 @@ function require_admin_json(): void
     }
 }
 
-/** Turn a plan name into a safe file/URL name: "St. Anne" -> "st-anne". */
 function slugify(string $name): string
 {
     $s = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $name), '-'));
     return $s !== '' ? $s : 'plan';
 }
 
-/** Delete every picture file stored for a plan slug. */
 function remove_plan_images(string $slug): void
 {
     foreach (['png', 'jpg', 'jpeg', 'webp'] as $e) {
@@ -155,10 +138,7 @@ function remove_plan_images(string $slug): void
     }
 }
 
-/**
- * Validate and save a plan picture as images/plans/<slug>.<ext>, replacing any
- * earlier picture. Returns the file name, or null if nothing was uploaded.
- */
+
 function save_plan_image(array $file, string $slug): ?string
 {
     if (!isset($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
@@ -190,7 +170,6 @@ function save_plan_image(array $file, string $slug): ?string
 }
 
 
-/** For AJAX endpoints that only a logged-in planholder may use. */
 function require_planholder_json(): int
 {
     if (session_status() === PHP_SESSION_NONE) {

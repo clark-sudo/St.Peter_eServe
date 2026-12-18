@@ -1,11 +1,4 @@
 <script>
-/* ==========================================================================
-   Clarkson — cart (jQuery)
-   The cart lives in the visitor's browser until they check out. At checkout
-   the items are sent to checkout.php, which saves them to the database as
-   plan applications (login required). Prices are re-read from the database
-   on the server, so nothing here can change what is actually charged.
-   ========================================================================== */
 (function ($) {
   var KEY = 'clarkson_cart';
 
@@ -73,7 +66,6 @@
     render();
   }
 
-  /* ---- Plan cards: switching the term updates the price shown ---- */
   $(document).on('change', '.term-select', function () {
     var $card = $(this).closest('.product-card');
     var price = Number($(this).find(':selected').data('price'));
@@ -81,7 +73,6 @@
     $card.find('.price-term').text('for ' + $(this).val() + ' years');
   });
 
-  /* ---- Add to cart ---- */
   $(document).on('click', '.add-cart-btn', function () {
     var $btn = $(this);
     var $card = $btn.closest('.product-card');
@@ -96,7 +87,6 @@
     if (el && window.bootstrap) { bootstrap.Offcanvas.getOrCreateInstance(el).show(); }
   });
 
-  /* ---- Quantity / remove inside the cart ---- */
   $(document).on('click', '#cartItems [data-act]', function () {
     var act = $(this).data('act');
     var key = $(this).closest('.cart-line').data('key');
@@ -116,7 +106,6 @@
     render();
   });
 
-  /* ---- Checkout: save as plan applications ---- */
   $(document).on('click', '#checkoutBtn', function () {
     var items = load();
     if (!items.length) { return; }
@@ -148,7 +137,6 @@
     });
   });
 
-  /* Re-show the footer pieces if the cart panel is opened again later */
   document.addEventListener('show.bs.offcanvas', function () {
     $('#cartFooter .btn, #cartFooter .cart-note, #cartFooter .d-flex').show();
     render();

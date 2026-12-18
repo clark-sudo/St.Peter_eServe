@@ -81,7 +81,6 @@ include __DIR__ . '/includes/header.php';
                 <td><?= h(date('M j, Y', strtotime($r['created_at']))) ?></td>
                 <td class="text-nowrap">
                   <a class="btn btn-outline-green btn-sm" href="planholder_view.php?id=<?= (int)$r['id'] ?>">View</a>
-                  <a class="btn btn-outline-green btn-sm" href="planholder_plans.php?id=<?= (int)$r['id'] ?>">View Plans</a>
                   <a class="btn btn-gold btn-sm" href="planholder_edit.php?id=<?= (int)$r['id'] ?>">Edit</a>
                 </td>
               </tr>

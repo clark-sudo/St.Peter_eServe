@@ -82,7 +82,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- Add / Update role -->
 <div class="modal fade" id="roleModal" tabindex="-1" aria-labelledby="roleModalTitle" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -107,7 +106,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<!-- Delete role -->
 <div class="modal fade" id="deleteRoleModal" tabindex="-1" aria-labelledby="deleteRoleTitle" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">

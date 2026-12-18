@@ -1,5 +1,4 @@
 <?php
-/** A planholder deletes one of THEIR OWN beneficiaries (at least 1 must remain). */
 session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';

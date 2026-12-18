@@ -1,8 +1,4 @@
 <?php
-/**
- * Services page as staff (Admin / SA2) see it: add, edit and delete plans.
- * Loaded by services.php when a staff member is logged in.
- */
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_staff_page();
@@ -96,7 +92,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- ============ Add / Edit plan ============ -->
 <div class="modal fade" id="planModal" tabindex="-1" aria-labelledby="planModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <div class="modal-content">
@@ -155,7 +150,6 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<!-- ============ Delete plan ============ -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -186,7 +180,6 @@ $(function () {
 
   function showMsg($el, type, text) { $el.removeClass('error success').addClass(type + ' show').text(text); }
 
-  /* ---- Search + filters ---- */
   var activeFilter = 'all', term = '';
   function apply() {
     var shown = 0;
@@ -205,7 +198,6 @@ $(function () {
   });
   $('#productSearch').on('input', function () { term = $.trim($(this).val()).toLowerCase(); apply(); });
 
-  /* ---- Add ---- */
   $('#addPlanBtn').on('click', function () {
     $('#planForm')[0].reset();
     $('#plId').val('');
@@ -216,7 +208,6 @@ $(function () {
     planModal.show();
   });
 
-  /* ---- Edit ---- */
   $(document).on('click', '.edit-plan-btn', function () {
     var p = $(this).data('plan');
     $('#planForm')[0].reset();
@@ -247,7 +238,6 @@ $(function () {
     }).always(function () { $btn.prop('disabled', false).text('Save plan'); });
   });
 
-  /* ---- Delete ---- */
   $(document).on('click', '.delete-plan-btn', function () {
     deleteId = $(this).data('id');
     $('#delPlanName').text($(this).data('name'));

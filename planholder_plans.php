@@ -4,10 +4,8 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_staff_page();
 
-// All carts of all planholders, straight from the view
 $plans = $pdo->query('SELECT * FROM view_carts ORDER BY id DESC')->fetchAll();
 
-// Options for the filters
 $planNames = [];
 foreach ($plans as $a) {
     $planNames[$a['plan_name'] ?? 'Plan removed'] = true;

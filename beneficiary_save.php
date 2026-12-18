@@ -1,9 +1,4 @@
 <?php
-/**
- * A planholder adds or updates one of THEIR OWN beneficiaries.
- * - the planholder is always taken from the login session (never from the form)
- * - at most MAX_BENEFICIARIES (3) per planholder, enforced here on the server
- */
 session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
@@ -54,7 +49,6 @@ try {
         }
     }
 
-    // The address must be a real province > city > barangay chain.
     $chk = $pdo->prepare('
         SELECT b.id FROM barangays b JOIN cities c ON b.city_id = c.id
         WHERE b.id = ? AND c.id = ? AND c.province_id = ?
@@ -72,7 +66,6 @@ try {
     ];
 
     if ($id) {
-        // Update: only if this beneficiary belongs to the logged-in planholder.
         $own = $pdo->prepare('SELECT id FROM beneficiaries WHERE id = ? AND planholder_id = ?');
         $own->execute([$id, $planholderId]);
         if (!$own->fetch()) {
@@ -89,7 +82,6 @@ try {
         json_response('success', 'The beneficiary was updated.');
     }
 
-    // Add: respect the limit.
     $cnt = $pdo->prepare('SELECT COUNT(*) FROM beneficiaries WHERE planholder_id = ?');
     $cnt->execute([$planholderId]);
     if ((int)$cnt->fetchColumn() >= MAX_BENEFICIARIES) {

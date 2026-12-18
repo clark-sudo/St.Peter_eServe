@@ -1,8 +1,4 @@
 <?php
-/**
- * A planholder replaces their SSS / TIN ID photos.
- * The residential address can NOT be changed here (staff change it if needed).
- */
 session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
@@ -34,7 +30,6 @@ try {
 
     $pdo->prepare('UPDATE planholders SET ' . implode(', ', $sets) . ' WHERE id = :id')->execute($params);
 
-    // Remove the old files only after the new ones are saved.
     if ($newSss && !empty($row['sss_photo']) && is_file(UPLOAD_DIR . $row['sss_photo'])) { unlink(UPLOAD_DIR . $row['sss_photo']); }
     if ($newTin && !empty($row['tin_photo']) && is_file(UPLOAD_DIR . $row['tin_photo'])) { unlink(UPLOAD_DIR . $row['tin_photo']); }
 

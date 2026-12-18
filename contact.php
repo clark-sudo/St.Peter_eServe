@@ -60,7 +60,6 @@ include __DIR__ . '/includes/header.php';
 $extraScripts = <<<'JS'
 <script>
 $(function () {
-  // The "Inquire" buttons on the Services page link here with ?topic=...
   var topic = new URLSearchParams(window.location.search).get('topic');
   if (topic) { $('#coMessage').val("I'm interested in learning more about: " + topic + "."); }
 });
