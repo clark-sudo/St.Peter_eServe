@@ -1,5 +1,5 @@
 <?php
-require_once _DIR_ . '/config.php';
+require_once __DIR__ . '/config.php';
 
 try {
     $dsn = 'mysql:host=' . DB_HOST . ';port=' . (int) DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
