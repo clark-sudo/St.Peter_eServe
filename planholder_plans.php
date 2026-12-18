@@ -11,7 +11,7 @@ $phStmt = $pdo->prepare('SELECT first_name, middle_name, last_name FROM planhold
 $phStmt->execute([$id]);
 $p = $phStmt->fetch();
 if (!$p) {
-    header('Location: planholder_plans.php');
+    header('Location: planholders.php');
     exit;
 }
 $fullName = trim($p['first_name'] . ' ' . $p['middle_name'] . ' ' . $p['last_name']);
