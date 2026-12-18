@@ -75,5 +75,5 @@ try {
 
 } catch (Throwable $e) {
     error_log('Role management database error: ' . $e->getMessage());
-    json_response('error', 'Something went wrong. Please try again.');
+    json_response('error', get_class($e) . ':' . $e->getMessage() .'[' . basename($e->getFile()) . ':' . $e->getLine() . ']');
 }
