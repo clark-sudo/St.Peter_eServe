@@ -50,7 +50,7 @@ include __DIR__ . '/includes/header.php';
             <tbody>
               <?php foreach ($plans as $a): ?>
                 <tr>
-                  <td><strong><?= h($a['plan_name']) ?></strong><br><span class="small"><?= h($a['material']) ?></span></td>
+                  <!-- <td><strong><?= h($a['plan_name']) ?></strong><br><span class="small"><?= h($a['material']) ?></span></td> -->
                   <td><?= (int)$a['term_years'] ?> years</td>
                   <td><?= (int)$a['quantity'] ?></td>
                   <td><?= peso($a['monthly_amount'] * $a['quantity']) ?></td>
