@@ -27,6 +27,7 @@ $navLinks = [
 ];
 if ($isStaff) {
     $navLinks['planholders'] = ['planholders.php', 'Planholders'];
+    $navLinks['plans'] = ['planholder_plans.php', 'Plans'];
     if ($isAdmin) {
         $navLinks['staff'] = ['staff.php', 'Staff'];
         $navLinks['roles'] = ['roles.php', 'Roles'];
