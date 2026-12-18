@@ -17,7 +17,7 @@ if (!$p) {
 $fullName = trim($p['first_name'] . ' ' . $p['middle_name'] . ' ' . $p['last_name']);
 
 // Plans come from the view
-$stmt = $pdo->prepare('SELECT * FROM view_carts WHERE planholder_id = ? ORDER BY created_at DESC, id DESC');
+$stmt = $pdo->prepare('SELECT * FROM view_carts WHERE planholder_id = ? ORDER BY id DESC');
 $stmt->execute([$id]);
 $plans = $stmt->fetchAll();
 
