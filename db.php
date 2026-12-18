@@ -14,7 +14,7 @@ try {
         !empty($_SERVER['DATABASE_URL']) ||
         (bool) getenv('DATABASE_URL');
 
-    $caPath = DIR . '/ca.pem';
+    $caPath = __DIR__ . '/ca.pem';
 
     if ($hasDbUrl && is_file($caPath)) {
         $options[PDO::MYSQL_ATTR_SSL_CA]                 = $caPath;
